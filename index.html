@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>冠脉支架术后照护计划</title>
+  <style>
+    :root {
+      --bg: #f7f7f2;
+      --paper: #ffffff;
+      --ink: #202522;
+      --muted: #66706b;
+      --line: #dfe4dc;
+      --teal: #0f766e;
+      --teal-dark: #0b4f4a;
+      --green: #3f8f4c;
+      --amber: #c77719;
+      --coral: #c94f42;
+      --rose-soft: #fff0ed;
+      --mint-soft: #e9f6f2;
+      --amber-soft: #fff6e5;
+      --blue-soft: #edf5ff;
+      --shadow: 0 16px 38px rgba(30, 43, 39, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(15, 118, 110, 0.10), transparent 34rem),
+        linear-gradient(180deg, #f5f6ef 0%, var(--bg) 44%, #f1f4ee 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .app-shell {
+      width: min(100%, 980px);
+      margin: 0 auto;
+      padding-bottom: 28px;
+    }
+
+    .hero {
+      padding: 18px 16px 14px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .hero-main {
+      display: grid;
+      gap: 16px;
+      padding: 20px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #fff 0%, #f4faf7 100%);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: 18px;
+      width: 180px;
+      height: 180px;
+      border: 24px solid rgba(15, 118, 110, 0.08);
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 9px;
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      border-radius: 999px;
+      color: var(--teal-dark);
+      background: rgba(233, 246, 242, 0.72);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 680px;
+      font-size: 29px;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 680px;
+      color: #3a443f;
+      font-size: 15px;
+    }
+
+    .priority-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .priority {
+      min-height: 84px;
+      padding: 12px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.84);
+    }
+
+    .priority strong {
+      display: block;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .priority span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .report-facts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .fact {
+      padding: 10px;
+      border-radius: 8px;
+      background: #f7faf7;
+      border: 1px solid #e5ebe3;
+    }
+
+    .fact b {
+      display: block;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .fact small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .notice {
+      margin: 0 16px;
+      padding: 13px 14px;
+      border: 1px solid rgba(201, 79, 66, 0.25);
+      border-left: 5px solid var(--coral);
+      border-radius: 8px;
+      background: var(--rose-soft);
+      color: #5d2822;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .tabs {
+      position: sticky;
+      top: 0;
+      z-index: 19;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 16px;
+      background: rgba(247, 247, 242, 0.92);
+      border-bottom: 1px solid rgba(223, 228, 220, 0.88);
+      backdrop-filter: blur(18px);
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: #fff;
+      color: #36413c;
+      font-size: 13px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab.is-active {
+      border-color: var(--teal);
+      color: #fff;
+      background: var(--teal);
+    }
+
+    main {
+      display: grid;
+      gap: 14px;
+      padding: 14px 16px 28px;
+    }
+
+    .section {
+      display: none;
+      gap: 14px;
+    }
+
+    .section.is-visible {
+      display: grid;
+    }
+
+    .section-header {
+      display: grid;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .panel {
+      padding: 16px;
+      border-radius: 8px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(30, 43, 39, 0.07);
+    }
+
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      line-height: 1.28;
+    }
+
+    .panel p {
+      margin: 0 0 10px;
+      color: #3e4944;
+    }
+
+    .panel p:last-child,
+    .panel ul:last-child,
+    .panel ol:last-child {
+      margin-bottom: 0;
+    }
+
+    ul,
+    ol {
+      margin: 0 0 8px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 6px 0;
+      padding-left: 1px;
+    }
+
+    .danger-list {
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .danger-list li {
+      margin: 0;
+      padding: 12px;
+      border-radius: 8px;
+      background: #fff7f4;
+      border: 1px solid rgba(201, 79, 66, 0.22);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      min-height: 28px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .tag.red {
+      color: #7c241b;
+      background: #ffe2dc;
+    }
+
+    .tag.green {
+      color: #145b35;
+      background: #dcf4e7;
+    }
+
+    .tag.amber {
+      color: #744608;
+      background: #ffedc2;
+    }
+
+    .metric-grid,
+    .meal-grid,
+    .phase-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .metric-card,
+    .meal-card,
+    .phase-card {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .metric-card {
+      display: grid;
+      gap: 4px;
+    }
+
+    .metric-card b {
+      font-size: 21px;
+      line-height: 1.15;
+    }
+
+    .metric-card span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .meal-card h3,
+    .phase-card h3 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .meal-card dl {
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .meal-card div {
+      display: grid;
+      gap: 2px;
+    }
+
+    .meal-card dt {
+      color: var(--teal-dark);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .meal-card dd {
+      margin: 0;
+      color: #3e4944;
+      font-size: 14px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .timeline-dot {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .timeline-copy {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .timeline-copy b {
+      display: block;
+      line-height: 1.25;
+    }
+
+    .timeline-copy span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 14px;
+      cursor: pointer;
+      font-weight: 800;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      float: right;
+      color: var(--teal);
+      font-weight: 900;
+    }
+
+    details[open] summary::after {
+      content: "-";
+    }
+
+    details .details-body {
+      padding: 0 14px 14px;
+      color: #3e4944;
+    }
+
+    @media (min-width: 720px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+
+      .metric-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .meal-grid,
+      .phase-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .priority-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .priority {
+        min-height: auto;
+      }
+
+      .report-facts {
+        grid-template-columns: 1fr;
+      }
+
+      .tabs {
+        top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="top">
+    <nav class="tabs" aria-label="页面分区">
+      <button class="tab is-active" type="button" data-tab="overview">总览</button>
+      <button class="tab" type="button" data-tab="medicine">用药复查</button>
+      <button class="tab" type="button" data-tab="smoke">戒烟戒酒</button>
+      <button class="tab" type="button" data-tab="diet">饮食</button>
+      <button class="tab" type="button" data-tab="training">训练</button>
+    </nav>
+
+    <main>
+      <section class="section is-visible" id="overview" aria-labelledby="overview-title">
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-grid">
+            <div class="hero-main">
+              <span class="eyebrow">RCA 植入 2 枚支架 · 2026-06-16 出院</span>
+              <h1 id="page-title">术后真正要守住的，是药、烟酒、饮食和运动节奏。</h1>
+              <p class="lead">这是一份给家属和患者一起看的执行版页面。所有药物剂量、停药换药、运动升级，以主管心内科医生意见为准。</p>
+              <div class="priority-strip" aria-label="最高优先级">
+                <div class="priority">
+                  <strong>不漏药</strong>
+                  <span>抗血小板药不能自行停，尤其术后早期。</span>
+                </div>
+                <div class="priority">
+                  <strong>零烟酒</strong>
+                  <span>吸烟和重度饮酒会直接拖累支架效果。</span>
+                </div>
+                <div class="priority">
+                  <strong>慢恢复</strong>
+                  <span>先平地步行，再逐步进入心脏康复。</span>
+                </div>
+              </div>
+              <div class="report-facts" aria-label="报告摘要">
+                <div class="fact">
+                  <b>RCA 80-99%</b>
+                  <small>右冠近中远段重度狭窄，已处理。</small>
+                </div>
+                <div class="fact">
+                  <b>LDL-C 2.46</b>
+                  <small>支架术后需复查并强化达标。</small>
+                </div>
+                <div class="fact">
+                  <b>LVEF 62%</b>
+                  <small>收缩功能目前保留。</small>
+                </div>
+                <div class="fact">
+                  <b>LAD/LCX 50%</b>
+                  <small>未放支架血管仍要长期管理。</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <p class="notice">立刻急诊：胸痛胸闷超过 10 分钟不缓解、出冷汗或晕厥、伤口按压 10 分钟仍出血、穿刺侧肢体发凉麻木变色、疑似中风症状。</p>
+
+        <div class="section-header">
+          <h2 id="overview-title">术后目标</h2>
+          <p>这不是“放完支架就好了”，而是进入冠心病二级预防。</p>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric-card">
+            <b>防血栓</b>
+            <span>按时抗血小板，防止支架内血栓和再次心梗。</span>
+          </div>
+          <div class="metric-card">
+            <b>降 LDL-C</b>
+            <span>2.46 mmol/L 对支架术后患者偏高，需复查达标。</span>
+          </div>
+          <div class="metric-card">
+            <b>控血压</b>
+            <span>左室壁增厚、轻度肺动脉高压，血压管理要稳定。</span>
+          </div>
+          <div class="metric-card">
+            <b>护未支架血管</b>
+            <span>LAD、LCX 约 50% 狭窄，靠药物和生活方式守住。</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>术后红线</h3>
+          <ul class="danger-list">
+            <li><span class="tag red">严禁</span> 自行停抗血小板药，包括因为牙龈出血、胃不舒服、拔牙、酒局或小手术而停药。</li>
+            <li><span class="tag red">严禁</span> 术后早期重体力劳动、搬重物、憋气用力、剧烈运动、熬夜和暴饮暴食。</li>
+            <li><span class="tag red">急诊</span> 胸痛、胸闷、压榨感持续超过 10 分钟，休息或按医嘱用药后不缓解。</li>
+          </ul>
+        </div>
+
+        <details open>
+          <summary>报告依据</summary>
+          <div class="details-body">
+            <p>照片可读信息：RCA 病变处植入 Resolute Integrity 3.00 x 26 mm 支架 1 枚、FireBird 2 2.75 x 33 mm 支架 1 枚；LAD 近段约 50% 狭窄，LCX 近段约 50% 狭窄，RCA 近段约 80%、中段约 90%、远段约 99% 狭窄；LDL-C 2.46 mmol/L，NT-proBNP 264 pg/mL，LVEF 62%。</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="section" id="medicine" aria-labelledby="medicine-title">
+        <div class="section-header">
+          <h2 id="medicine-title">用药与复查</h2>
+          <p>先保证不断药、不错药，再谈饮食和运动。</p>
+        </div>
+
+        <div class="panel">
+          <h3>每天固定服药</h3>
+          <p>建议家属准备 7 日分药盒，手机设闹钟，每天确认服药。支架术后常见药物包括抗血小板药、他汀类降脂药、降压药、抗心绞痛药或其他医生处方药。</p>
+          <ul>
+            <li>抗血小板药最不能漏，术后通常需要一段时间双联治疗。</li>
+            <li>他汀类药物用于稳定斑块和降低 LDL-C，不要因为化验暂时正常就自行停。</li>
+            <li>拔牙、胃肠镜、手术、活血类中成药或保健品使用前，先告知医生“刚放过冠脉支架，正在抗血小板治疗”。</li>
+            <li>避免自行服用布洛芬、双氯芬酸等止痛药，需要止痛先问医生或药师。</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>复查节奏</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot">1</div>
+              <div class="timeline-copy">
+                <b>出院后 1-2 周</b>
+                <span>看伤口、血压、心率、出血风险和用药耐受性。</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">2</div>
+              <div class="timeline-copy">
+                <b>术后 4-6 周</b>
+                <span>复查血脂、肝肾功能、肌酸激酶、血常规，评估心脏康复。</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">3</div>
+              <div class="timeline-copy">
+                <b>术后 3 个月</b>
+                <span>确认 LDL-C、血压和运动能力是否达到医生目标。</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">4</div>
+              <div class="timeline-copy">
+                <b>术后 6-12 个月</b>
+                <span>由医生决定抗血小板方案是否调整，之后长期随访。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details>
+          <summary>带给医生的问题</summary>
+          <div class="details-body">
+            <ol>
+              <li>当前双联抗血小板药具体是哪两种，计划吃多久。</li>
+              <li>LDL-C 目标值是多少，是否需要强化他汀或联合其他降脂药。</li>
+              <li>血压目标是多少，家庭血压高到多少需要调整药。</li>
+              <li>是否建议参加医院心脏康复，何时开始运动试验。</li>
+              <li>NT-proBNP 轻度升高和轻度肺动脉高压是否需要进一步复查。</li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <section class="section" id="smoke" aria-labelledby="smoke-title">
+        <div class="section-header">
+          <h2 id="smoke-title">戒烟戒酒</h2>
+          <p>对这位患者，戒烟和停重度饮酒的重要性不低于支架。</p>
+        </div>
+
+        <div class="panel">
+          <h3>戒烟：7 天内设完全戒断日</h3>
+          <ul>
+            <li>从今天开始，室内、车内、饭桌上完全无烟。</li>
+            <li>清空烟、打火机、烟灰缸，家属不递烟、不买烟、不陪抽。</li>
+            <li>饭后立刻离开饭桌，刷牙或散步 5-10 分钟。</li>
+            <li>想抽烟时先延迟 10 分钟，喝水、嚼无糖口香糖、做深呼吸。</li>
+            <li>若烟瘾重，主动咨询医生使用戒烟药物或尼古丁替代治疗。</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>戒酒：当前建议完全停酒</h3>
+          <p>术后抗血小板治疗阶段，不建议用“少量喝点活血”这种说法。酒精可能升高血压、诱发心律失常、影响睡眠和服药依从性，并增加出血风险。</p>
+          <ul>
+            <li>术后至少前 3 个月完全不饮酒，是否长期戒酒由医生评估。</li>
+            <li>不参加酒局，家中不存酒，亲友明确告知“支架术后不能劝酒”。</li>
+            <li>若停酒后手抖、出汗、心慌、失眠、幻觉、抽搐，应尽快到医院处理。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="diet" aria-labelledby="diet-title">
+        <div class="section-header">
+          <h2 id="diet-title">饮食计划</h2>
+          <p>先定规则，再照着 7 天餐单执行。目标是降 LDL-C、控血压、稳体重、减少再次血管事件风险。</p>
+        </div>
+
+        <div class="panel">
+          <h3>总原则：按“少盐、少油、足蛋白、多纤维”执行</h3>
+          <ul>
+            <li><span class="tag green">餐盘比例</span> 每餐半盘蔬菜、四分之一优质蛋白、四分之一主食；主食优先粗细搭配。</li>
+            <li><span class="tag green">控盐</span> 每天食盐总量不超过 5 g，酱油、蚝油、咸菜、卤味、火锅底料都算盐。</li>
+            <li><span class="tag green">控油</span> 每天烹调油约 20-25 g，避免油炸、肥肉、奶油点心、酥皮糕点。</li>
+            <li><span class="tag green">控糖</span> 不喝含糖饮料、奶茶、甜酒；水果直接吃，不榨汁。</li>
+            <li><span class="tag green">蛋白</span> 每天保证鱼虾、去皮禽肉、豆腐豆制品、鸡蛋、低脂奶中的 2-3 类。</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>每天大致份量</h3>
+          <div class="metric-grid">
+            <div class="metric-card">
+              <b>蔬菜 500 g</b>
+              <span>深色叶菜至少一半，少油炒、焯拌、蒸煮优先。</span>
+            </div>
+            <div class="metric-card">
+              <b>水果 1-2 份</b>
+              <span>苹果、橙子、猕猴桃、莓果；血糖高则按医生建议减量。</span>
+            </div>
+            <div class="metric-card">
+              <b>主食 2-3 小碗</b>
+              <span>按体重和活动量调整，优先燕麦、糙米、玉米、红薯、杂豆。</span>
+            </div>
+            <div class="metric-card">
+              <b>坚果 10-15 g</b>
+              <span>原味无盐一小把，不用盐焗、琥珀、裹糖款。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>买菜和烹饪清单</h3>
+          <ul>
+            <li><span class="tag green">优先买</span> 燕麦、糙米、玉米、红薯、鱼虾、去皮鸡肉、豆腐、低脂奶、鸡蛋、绿叶菜、菌菇、番茄、胡萝卜。</li>
+            <li><span class="tag amber">少量吃</span> 瘦牛肉、瘦猪肉、全麦面、杂粮馒头、无盐坚果。</li>
+            <li><span class="tag red">尽量不吃</span> 腊肉香肠、动物内脏、肥肉、炸鸡、烧烤、火锅肥牛肥羊、咸菜、卤味、方便面、奶油蛋糕。</li>
+            <li><span class="tag amber">烹饪法</span> 蒸、煮、炖、焯拌优先；炒菜用控油壶；用葱姜蒜、醋、柠檬、胡椒、香草代替重盐调味。</li>
+            <li><span class="tag amber">外食法</span> 点菜直接说少盐少油、酱料分开放；面条米粉不喝汤；饭局只喝水或无糖茶。</li>
+          </ul>
+        </div>
+
+        <div class="meal-grid">
+          <article class="meal-card">
+            <h3>第 1 天 <span class="tag amber">清淡启动</span></h3>
+            <dl>
+              <div><dt>早餐</dt><dd>燕麦粥 + 水煮蛋 + 无糖酸奶 + 小番茄。</dd></div>
+              <div><dt>午餐</dt><dd>糙米饭半碗 + 清蒸鱼 + 西兰花胡萝卜 + 紫菜豆腐汤。</dd></div>
+              <div><dt>晚餐</dt><dd>杂粮饭半碗 + 去皮鸡肉 + 清炒油麦菜 + 苹果半个到 1 个。</dd></div>
+              <div><dt>加餐</dt><dd>上午或下午加低脂奶 200 ml；若不饿可不加。</dd></div>
+            </dl>
+          </article>
+          <article class="meal-card">
+            <h3>第 2 天 <span class="tag amber">豆制品</span></h3>
+            <dl>
+              <div><dt>早餐</dt><dd>全麦面包 + 鸡蛋 + 低脂奶 + 黄瓜。</dd></div>
+              <div><dt>午餐</dt><dd>玉米或红薯 + 虾仁豆腐 + 菠菜 + 菌菇汤。</dd></div>
+              <div><dt>晚餐</dt><dd>小米饭半碗 + 少油番茄瘦牛肉 + 凉拌木耳 + 梨半个。</dd></div>
+              <div><dt>加餐</dt><dd>原味无盐坚果 10 g，不和酒、茶点一起吃。</dd></div>
+            </dl>
+          </article>
+          <article class="meal-card">
+            <h3>第 3 天 <span class="tag amber">粗细搭配</span></h3>
+            <dl>
+              <div><dt>早餐</dt><dd>无糖豆浆 + 杂粮馒头半个到 1 个 + 拌青菜。</dd></div>
+              <div><dt>午餐</dt><dd>米饭半碗 + 清炖去皮鸡块 + 芹菜香干 + 冬瓜汤。</dd></div>
+              <div><dt>晚餐</dt><dd>荞麦面少量 + 青菜 + 豆腐 + 少油煎鱼；面汤少喝或不喝。</dd></div>
+              <div><dt>加餐</dt><dd>猕猴桃 1 个，晚饭后不再吃甜点。</dd></div>
+            </dl>
+          </article>
+          <article class="meal-card">
+            <h3>第 4 天 <span class="tag amber">低盐日</span></h3>
+            <dl>
+              <div><dt>早餐</dt><dd>燕麦 + 猕猴桃 + 原味坚果一小把。</dd></div>
+              <div><dt>午餐</dt><dd>杂粮饭 + 清蒸鲈鱼 + 少油生菜 + 番茄蛋汤。</dd></div>
+              <div><dt>晚餐</dt><dd>红薯 + 鸡蛋羹 + 清炒西葫芦 + 无糖酸奶。</dd></div>
+              <div><dt>加餐</dt><dd>若下午饿，吃黄瓜或番茄，不吃饼干糕点。</dd></div>
+            </dl>
+          </article>
+          <article class="meal-card">
+            <h3>第 5 天 <span class="tag amber">高纤维</span></h3>
+            <dl>
+              <div><dt>早餐</dt><dd>低脂奶 + 全麦馒头半个 + 水煮蛋 + 生菜或黄瓜。</dd></div>
+              <div><dt>午餐</dt><dd>糙米饭半碗 + 豆腐炖菌菇 + 白灼虾 + 清炒青菜。</dd></div>
+              <div><dt>晚餐</dt><dd>杂豆粥小碗 + 凉拌鸡丝 + 蒸南瓜 + 橙子半个。</dd></div>
+              <div><dt>加餐</dt><dd>无糖酸奶 1 小杯；看配料表，避免高糖酸奶。</dd></div>
+            </dl>
+          </article>
+          <article class="meal-card">
+            <h3>第 6 天 <span class="tag amber">控油日</span></h3>
+            <dl>
+              <div><dt>早餐</dt><dd>无糖豆浆 + 玉米半根到 1 根 + 鸡蛋 + 小番茄。</dd></div>
+              <div><dt>午餐</dt><dd>米饭半碗 + 青椒炒瘦肉少油版 + 蒸茄子少酱 + 海带汤。</dd></div>
+              <div><dt>晚餐</dt><dd>全麦面或荞麦面少量 + 青菜 + 豆腐 + 一份水果。</dd></div>
+              <div><dt>加餐</dt><dd>若想吃零食，选无盐坚果 10 g 或黄瓜，不吃薯片瓜子。</dd></div>
+            </dl>
+          </article>
+          <article class="meal-card">
+            <h3>第 7 天 <span class="tag amber">复盘日</span></h3>
+            <dl>
+              <div><dt>早餐</dt><dd>燕麦粥 + 低脂奶 + 黄瓜番茄 + 鸡蛋 1 个。</dd></div>
+              <div><dt>午餐</dt><dd>杂粮饭半碗 + 清蒸鱼或鸡胸肉 + 两份蔬菜 + 菌菇汤。</dd></div>
+              <div><dt>晚餐</dt><dd>红薯 + 虾仁蒸蛋 + 凉拌菠菜 + 原味坚果少量。</dd></div>
+              <div><dt>加餐</dt><dd>回顾本周：酒 0 次、烟 0 次、油炸 0 次、咸菜卤味尽量 0 次。</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="training" aria-labelledby="training-title">
+        <div class="section-header">
+          <h2 id="training-title">训练计划</h2>
+          <p>优先参加医院心脏康复；无法参加时，先用保守版本过渡。</p>
+        </div>
+
+        <div class="panel">
+          <h3>强度判断</h3>
+          <p>用“说话测试”控制：运动时能说完整句子、略喘但不憋，是合适强度；如果说不出完整句子、胸闷、出冷汗，强度过高。</p>
+        </div>
+
+        <div class="phase-grid">
+          <article class="phase-card">
+            <h3>第 0 阶段 <span class="tag green">出院后 1 周</span></h3>
+            <ul>
+              <li>每天步行 3-5 次，每次 5-10 分钟。</li>
+              <li>不爬高楼，不搬重物，不做俯卧撑、深蹲、仰卧起坐。</li>
+              <li>每天做 2-3 次呼吸训练，每次 5 分钟。</li>
+            </ul>
+          </article>
+          <article class="phase-card">
+            <h3>第 1 阶段 <span class="tag green">第 2-4 周</span></h3>
+            <ul>
+              <li>每周 5-6 天平地步行。</li>
+              <li>从每次 10-15 分钟逐渐到 20-30 分钟。</li>
+              <li>每次运动包含 5 分钟热身和 5 分钟放松。</li>
+            </ul>
+          </article>
+          <article class="phase-card">
+            <h3>第 2 阶段 <span class="tag green">第 5-8 周</span></h3>
+            <ul>
+              <li>每周累计中等强度有氧 120-150 分钟。</li>
+              <li>选择快走、固定车、太极、轻松骑行。</li>
+              <li>可加入轻力量训练，每周 2 次，避免憋气。</li>
+            </ul>
+          </article>
+          <article class="phase-card">
+            <h3>第 3 阶段 <span class="tag green">9-12 周后</span></h3>
+            <ul>
+              <li>每周至少 150 分钟中等强度有氧运动。</li>
+              <li>每周 2 天轻到中等强度力量训练。</li>
+              <li>稳定 3 个月无胸痛后，再由医生评估是否加量。</li>
+            </ul>
+          </article>
+        </div>
+
+        <details>
+          <summary>运动停止标准</summary>
+          <div class="details-body">
+            <p>出现胸痛胸闷、明显气短、头晕眼黑、心跳乱、出冷汗、恶心、异常疲劳，立即停止运动。若休息后仍不缓解，按急诊处理。</p>
+          </div>
+        </details>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll(".tab"));
+    const sections = Array.from(document.querySelectorAll(".section"));
+
+    function showTab(id) {
+      tabs.forEach((tab) => tab.classList.toggle("is-active", tab.dataset.tab === id));
+      sections.forEach((section) => section.classList.toggle("is-visible", section.id === id));
+      document.querySelector(".tabs").scrollIntoView({ block: "start" });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => showTab(tab.dataset.tab));
+    });
+  </script>
+</body>
+</html>
